@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта моих путешествий</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Карта моих путешествий</h1>
+            <p class="subtitle">Отмечайте посещенные места и делитесь воспоминаниями</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="controls">
+                    <div class="upload-section">
+                        <h3>Добавить новое место</h3>
+                        <div class="form-group">
+                            <input type="text" id="place-name" placeholder="Название места" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="place-description" placeholder="Описание и впечатления" class="form-textarea"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="visit-date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <select id="place-category" class="form-select">
+                                <option value="city">Город</option>
+                                <option value="nature">Природа</option>
+                                <option value="beach">Пляж</option>
+                                <option value="mountain">Горы</option>
+                                <option value="historical">Историческое место</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="upload-btn-wrapper">
+                            <button class="upload-btn">Загрузить фото</button>
+                            <input type="file" id="photo-upload" accept="image/*">
+                        </div>
+                        <div id="photo-preview" class="photo-preview"></div>
+                        <button id="add-marker-btn" class="primary-btn">Добавить на карту</button>
+                    </div>
+
+                    <div class="places-list">
+                        <h3>Мои места</h3>
+                        <div class="search-box">
+                            <input type="text" id="search-places" placeholder="Поиск мест...">
+                        </div>
+                        <div id="places-container" class="places-container">
+                            <!-- Список мест будет здесь -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра места -->
+    <div id="place-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
